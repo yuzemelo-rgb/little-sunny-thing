@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Date?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section class="screen screen-active" id="ask-screen">
+        <div class="background-art" aria-hidden="true"></div>
+        <div class="floaters" aria-hidden="true">
+          <span style="--x: 8%; --y: 18%; --d: 0s">&hearts;</span>
+          <span style="--x: 84%; --y: 16%; --d: 0.7s">+</span>
+          <span style="--x: 15%; --y: 78%; --d: 1.4s">&hearts;</span>
+          <span style="--x: 78%; --y: 74%; --d: 0.2s">+</span>
+          <span style="--x: 47%; --y: 9%; --d: 1s">&hearts;</span>
+        </div>
+
+        <div class="ask-panel">
+          <div class="name-lockup" aria-label="Anthony invites Steffie">
+            <span>Anthony</span>
+            <i>asks</i>
+            <span>Steffie</span>
+          </div>
+          <p class="kicker">Tiny but very important question</p>
+          <h1>Steffie, will you go on a date with Anthony?</h1>
+          <p class="subtitle">
+            A tiny invitation, built with actual effort and one suspiciously uncooperative button.
+          </p>
+
+          <div class="invitation-strip" aria-label="Invitation details">
+            <span>Made for Steffie</span>
+            <strong>Planned by Anthony with full sincerity</strong>
+          </div>
+
+          <div class="promise-row" aria-label="Anthony's date promises">
+            <span>Thoughtful plan</span>
+            <span>Dessert strongly encouraged</span>
+            <span>No awkward pressure</span>
+          </div>
+
+          <div class="sincerity-meter" aria-label="Sincerity level">
+            <div class="meter-copy">
+              <span>Sincerity level</span>
+              <strong id="sincerity-label">Already very high</strong>
+            </div>
+            <div class="meter-track">
+              <span id="meter-fill"></span>
+            </div>
+          </div>
+
+          <div class="button-zone" id="button-zone">
+            <button class="choice yes" id="yes-btn" type="button">
+              <span>Yes</span>
+            </button>
+            <button class="choice no" id="no-btn" type="button" aria-label="No">
+              <span>No</span>
+            </button>
+          </div>
+
+          <p class="tiny-note" id="no-note">The No button looks nervous.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="calendar-screen">
+        <div class="calendar-shell">
+          <header class="calendar-header">
+            <div>
+              <p class="kicker">Excellent decision</p>
+              <h2>Anthony + Steffie</h2>
+              <p class="calendar-subtitle">Choose the official date slot.</p>
+            </div>
+            <button class="ghost-btn" id="back-btn" type="button">Back</button>
+          </header>
+
+          <div class="date-brief" aria-label="Date brief">
+            <span>Anthony handles the plan.</span>
+            <span>Steffie gets final say on the vibe.</span>
+            <span>Confirmation comes with dessert-level seriousness.</span>
+          </div>
+
+          <div class="date-layout">
+            <section class="date-picker" aria-label="Date picker">
+              <div class="month-row">
+                <button class="icon-btn" id="prev-week" type="button" aria-label="Previous week">
+                  &lt;
+                </button>
+                <p id="date-range">Pick a day</p>
+                <button class="icon-btn" id="next-week" type="button" aria-label="Next week">
+                  &gt;
+                </button>
+              </div>
+              <div class="days-grid" id="days-grid"></div>
+            </section>
+
+            <section class="details-panel">
+              <div>
+                <p class="panel-label">Time</p>
+                <div class="time-grid" id="time-grid"></div>
+              </div>
+
+              <div>
+                <p class="panel-label">Mini plan</p>
+                <div class="plan-grid" id="plan-grid">
+                  <button class="plan selected" type="button" data-plan="Coffee + a walk">Coffee + a walk</button>
+                  <button class="plan" type="button" data-plan="Picnic snacks">Picnic snacks</button>
+                  <button class="plan" type="button" data-plan="Dinner + dessert">Dinner + dessert</button>
+                  <button class="plan" type="button" data-plan="Surprise me">Surprise me</button>
+                </div>
+              </div>
+
+              <div class="anthony-note">
+                <p class="panel-label">Anthony's note</p>
+                <p>Pick the time. I will make the rest feel easy, fun, and worth saying yes to.</p>
+              </div>
+
+              <button class="confirm-btn" id="confirm-btn" type="button" disabled>
+                Lock it in
+              </button>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="done-screen">
+        <div class="done-card">
+          <p class="kicker">Date secured</p>
+          <h2>It is officially a plan.</h2>
+          <p class="result" id="result-text"></p>
+          <div class="ticket" aria-hidden="true">
+            <span>DATE PASS</span>
+            <strong>Anthony + Steffie</strong>
+            <small>Issued with sincere intentions and a suspiciously high Yes rate.</small>
+          </div>
+          <div class="final-promises" aria-label="Final promises">
+            <span>On time</span>
+            <span>Good plan</span>
+            <span>Sweet ending</span>
+          </div>
+          <div class="done-actions">
+            <button class="confirm-btn" id="copy-btn" type="button">Copy plan</button>
+            <button class="ghost-btn" id="again-btn" type="button">Pick again</button>
+          </div>
+          <p class="tiny-note" id="copy-note"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
